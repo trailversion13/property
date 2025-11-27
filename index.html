@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Notice: Ancestral Property</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --envelope-color: #121212;
+            /* Updated to Darker Red Gradient */
+            --card-gradient-start: #8b0000; 
+            --card-gradient-end: #380000;
+            --text-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* The Glowing Card */
+        .notice-card {
+            background: linear-gradient(135deg, var(--card-gradient-start), var(--card-gradient-end));
+            width: 90%;
+            max-width: 550px;
+            padding: 50px 35px;
+            border-radius: 12px;
+            color: var(--text-white);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -10px 60px rgba(139, 0, 0, 0.45);
+            text-align: center;
+            transform: translateY(-20px);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Decorative corners */
+        .corner-mark {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-color: rgba(255, 255, 255, 0.7);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .top-left { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+        .top-right { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+        .bottom-left { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+        .bottom-right { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+        /* Envelope Backing */
+        .envelope-back {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            max-width: 700px;
+            height: 55%;
+            background-color: var(--envelope-color);
+            border-radius: 12px;
+            z-index: 1;
+            clip-path: polygon(0% 0%, 50% 15%, 100% 0%, 100% 100%, 0% 100%);
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.9);
+        }
+
+        h1 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin: 0;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            height: 2px;
+            background: rgba(255,255,255,0.5);
+            width: 40%;
+            margin: 0 auto 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Text Styling for Strictness */
+        .legal-text {
+            text-align: justify;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background-color: rgba(0,0,0,0.25);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #fff;
+            margin: 10px 0;
+        }
+
+        .evidence-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 5px 0 0 0;
+            align-items: start; /* Aligns images to top if aspects differ */
+        }
+
+        .img-frame {
+            background: rgba(0,0,0,0.3);
+            height: auto; /* Changed to auto to fit content */
+            min-height: 100px; /* Fallback for empty/loading */
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .img-frame.full-width {
+            width: 100%;
+            height: auto; /* Changed to auto */
+            min-height: 140px;
+            margin-top: 12px;
+            margin-bottom: 15px;
+            box-sizing: border-box; 
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: auto; /* Allow height to scale naturally */
+            display: block; /* Removes inline spacing gaps */
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .img-frame:hover img {
+            transform: scale(1.02); /* Slight zoom on hover */
+        }
+        
+        .img-frame::after {
+            content: "Property Image";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 11px;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .signature {
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.4);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .sig-name {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .sig-title {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .notice-card {
+                width: 88%;
+                padding: 40px 25px;
+            }
+            h2 { font-size: 22px; }
+            .legal-text { font-size: 14px; }
+            .evidence-gallery { grid-template-columns: 1fr; }
+            .envelope-back { height: 45%; }
+            /* .img-frame.full-width height rule removed */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container">
+        
+        <!-- The Dark Envelope Backing -->
+        <div class="envelope-back"></div>
+
+        <!-- The Glowing Notice Card -->
+        <div class="notice-card">
+            <div class="corner-mark top-left"></div>
+            <div class="corner-mark top-right"></div>
+            <div class="corner-mark bottom-left"></div>
+            <div class="corner-mark bottom-right"></div>
+
+            <h1>Strict Warning</h1>
+            <h2>Notice Against<br>Alienation of Property</h2>
+            
+            <div class="divider"></div>
+
+            <p class="legal-text">
+                I urge all co-owners and family members to consciously refrain from taking any step that leads to the fragmentation or commercialization of our ancestral property, as it constitutes the <strong>sacred heritage of our bloodline</strong> and cannot be valued merely in monetary terms.
+            </p>
+
+            <div class="highlight-box">
+                <p class="legal-text" style="margin: 0;">
+                    Any attempt to forcibly partition or sell the ancestral property against the wishes of family members who value its sentimental and historical significance will be considered a <strong>grave violation of family trust</strong> and will be opposed through all moral and legal means available.
+                </p>
+            </div>
+
+            <div class="evidence-gallery">
+                <div class="img-frame">
+                    <img src="house1.jpg" onerror="this.style.opacity='0'" alt="Property View 1">
+                </div>
+                <div class="img-frame">
+                    <img src="house2.jpg" onerror="this.style.opacity='0'" alt="Property View 2">
+                </div>
+            </div>
+            
+            <!-- New Full Width Placeholder -->
+            <div class="img-frame full-width">
+                <img src="house3.jpg" onerror="this.style.opacity='0'" alt="Full Property View">
+            </div>
+
+            <p class="legal-text">
+                The undersigned hereby records that the subject ancestral property is impressed with the character of family heritage and holds immense sentimental, cultural, and historical value for the entire family. 
+            </p>
+            
+            <p class="legal-text">
+                Accordingly, <strong>no co-owner shall unilaterally take any step toward sale, transfer, partition-in-kind, or redevelopment</strong> that destroys the integrity and heritage value of the property.
+            </p>
+
+            <div class="signature">
+                <span class="sig-name">Gollapudi Gowtham Sai Gopal</span>
+                <span class="sig-title">B.E/B.Tech, MBA (Cambridge, London)</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
